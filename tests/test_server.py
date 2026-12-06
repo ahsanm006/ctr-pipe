@@ -43,3 +43,7 @@ class TestHealth(unittest.TestCase):
 		with self.assertRaises(urllib.error.HTTPError) as ctx:
 			self.get("/nope")
 		self.assertEqual(ctx.exception.code, 404)
+	def test_hlth_nameservice(self):
+		with self.get("/health") as r:
+			body = json.loads(r.read())
+		self.assertEqual(body["service"], "health-svc")
