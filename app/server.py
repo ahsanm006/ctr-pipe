@@ -7,7 +7,7 @@ VERSION = os.environ.get("APP_VERSION", "dev")
 class Handler(BaseHTTPRequestHandler):
 	def do_GET(self):
 		if self.path == "/health":
-			body = json.dumps({"status": "ok", "version": VERSION}).encode()
+			body = json.dumps({"status": "ok", "service": "health-svc", "version": VERSION}).encode()
 			self.send_response(200)
 			self.send_header("Content-Type", "application/json")
 			self.send_header("Content-Length", str(len(body)))
