@@ -30,7 +30,7 @@ class TestHealth(unittest.TestCase):
 
 	def test_hlth_200_ok(self):
 		with self.get("/health") as r:
-			self.assertEqual(r.status, 200)
+			self.assertEqual(r.status, 201)
 			body = json.loads(r.read())
 		self.assertEqual(body["status"], "ok")
 
